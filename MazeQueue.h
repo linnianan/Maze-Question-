@@ -1,8 +1,12 @@
 #ifndef MAZE_QUEUE_H
 #define MAZE_QUEUE_H
 
-#include <cassert>
+#include <cassert> //應該用不到
 #include "MazeStack.h"
+/*typedef struct {
+    int r;
+    int c;
+} Point;*/
 
 #define MAX_QUEUE_SIZE 900
 
@@ -22,11 +26,24 @@ public:
     int   Size() const    { return count; }
 
     void  Enqueue(Point p) {
-        (void)p;
+        if(isFull() == false)
+        {
+            data[rearIdx++] = p;
+        }
+        //(void)p;
     }
 
     Point Dequeue() {
-        return {-1, -1};
+        if(isEmpty() == false)
+        {
+            frontIdx++;
+            return data[frontIdx-1];
+        }
+        else
+        {
+            return {-1, -1};
+        }
+
     }
 };
 
