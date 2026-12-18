@@ -65,7 +65,8 @@ static void generateLoots() //戰利品放置
     // TODO
 }
 /*
-宣告一個變數紀錄當前座標：int rows = 0, cols = 0;
+宣告一個變數紀錄當前座標：
+終點：int rows = 0, cols = 0;
 宣告一個列表作為堆疊
 進入 while 迴圈，直到抵達終點
 迴圈內部要處理上述的事情：
@@ -76,12 +77,35 @@ static bool solveMaze()//執行結果(三)
 {
 	//從0, 0開始，往四個方向前進
     // TODO
-	while(isEmpty() == false)
+	int r, c = 0;
+	MazeStack stack;
+	int stamina = INIT_STAMINA;
+	while(stack.isEmpty() == false && stamina != 0)
 	{
-		
+		if(r == rows-1 && c == cols-1)
+		{
+			//呼叫地圖列印的函數
+			return true;
+		}
+		else if(maze[r][c+1] != WALL)
+		{
+			
+		}
+		else if(maze[r+1][c] != WALL)
+		{
+			
+		}
+		else if(maze[r][c-1] != WALL)
+		{
+			//問題：會不會我從左邊來，右邊發現是死路，卻繞回去，堆疊還在？
+			//是否要同時確認我要去的方向是不是上一步
+		}
+		else if(maze[r-1][c] != WALL)
+		{
+			
+		}
 	}
-
-	return false; //未找到(允許存在的)
+	return false; //未找到或體力不足(允許存在的)
 }
 
 static int solveMazeShortestPath() //最短路徑；給queqe用的(BFS)
