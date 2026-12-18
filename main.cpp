@@ -7,14 +7,19 @@
 #include <iostream>
 using namespace std;
 
-#define MAX_N           30 //行&列數上限
-#define MAX_LOOTS       4 //戰利品
+#define MAX_N           30
+//行&列數上限
+#define MAX_LOOTS       4
+//戰利品
 #define ROAD            0
 #define WALL            1
-#define ROOMBA          2 //掃地機器人
+#define ROOMBA          2 
+//掃地機器人
 
-#define INIT_STAMINA    65 //初始體力
-#define HEAL_AMOUNT     8 //補包
+#define INIT_STAMINA    65 
+//初始體力
+#define HEAL_AMOUNT     8 
+//補包
 
 #define ENABLE_SHORTEST 0
 
@@ -36,7 +41,7 @@ static bool loadMaze(const char *filename)
     if (std::fscanf(fp, "%d,%d", &rows, &cols) != 2 ||
         rows < 1 || rows > MAX_N || cols < 1 || cols > MAX_N) {
         std::fclose(fp);
-        return false;
+        return false; //讀陣列大小
     }
 
     int lootSpaces = 0;
@@ -48,7 +53,7 @@ static bool loadMaze(const char *filename)
             }
             if (maze[ii][jj] == ROAD && !(ii == 0 && jj == 0) && !(ii == rows - 1 && jj == cols - 1)) lootSpaces++;
         }
-    }
+    } //讀陣列內容
     char extra;
     bool validEnd = (std::fscanf(fp, " %c", &extra) == EOF);
     std::fclose(fp);
@@ -62,18 +67,22 @@ static void generateLoots() //戰利品放置
 
 static bool solveMaze()//執行結果(三)
 {
+	//從0, 0開始，往四個方向前進
     // TODO
-    return false; //未成功(存在的)
+	if(isEmpty() == true)
+	{
+    	return false; //未成功(可允許存在的)
+	}
+	else
+	{
+
+	}
 }
 
-static int solveMazeShortestPath() //最短路徑
-				   //種可能性，一是給queqe用的(BFS)，二是呼叫很多次solveMaze，用以解決(堆疊)(DFS)
-				   //問題：堆疊要怎麼知道自己是最短路徑(若有多可能路徑)
-				   //答案：堆疊不知，需額外的變數紀錄目前找到的最短路徑
+static int solveMazeShortestPath() //最短路徑；給queqe用的(BFS)
 {
     // TODO
     int shortestSteps = -1;
-    //對solveMaze多次呼叫(是否是遞迴有待確認
     return -1;
 }
 
