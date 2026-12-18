@@ -64,19 +64,24 @@ static void generateLoots() //戰利品放置
 {
     // TODO
 }
-
+/*
+宣告一個變數紀錄當前座標：int rows = 0, cols = 0;
+宣告一個列表作為堆疊
+進入 while 迴圈，直到抵達終點
+迴圈內部要處理上述的事情：
+遇到岔路，如何向前行
+遇到死路，如何回溯
+堆疊裡存的資料即為起點至終點經過的座標*/
 static bool solveMaze()//執行結果(三)
 {
 	//從0, 0開始，往四個方向前進
     // TODO
-	if(isEmpty() == true)
+	while(isEmpty() == false)
 	{
-    	return false; //未成功(可允許存在的)
+		
 	}
-	else
-	{
 
-	}
+	return false; //未找到(允許存在的)
 }
 
 static int solveMazeShortestPath() //最短路徑；給queqe用的(BFS)
