@@ -87,7 +87,7 @@ static bool solveMaze()//執行結果(三)
 			//呼叫地圖列印的函數
 			return true;
 		}
-		else if(maze[r][c+1] != WALL)
+		else if(maze[r][c+1] != WALL //&& 還沒走過 -> 走過的要標記)
 		{
 			
 		}
