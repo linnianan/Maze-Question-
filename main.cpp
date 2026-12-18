@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <ctime>
 #include "MazeStack.h"
-#include "MazeQueue.h"//預設
+#include "MazeQueue.h"
 ////////////////
 #include <iostream>
 using namespace std;
@@ -22,9 +22,9 @@ int rows = 0, cols = 0; //胖橘座標
 int maze[MAX_N][MAX_N]; //地圖
 			//
 			//代號	意義			代號	意義
-			//S	起點			E	終點
-			//#	家具			R	掃地機器人
-			//.	未拜訪走道		x	走過但非成功路線
+			//S	起點				E	終點
+			//#	家具				R	掃地機器人
+			//.	未拜訪走道			x	走過但非成功路線
 			//*	成功抵達終點的路線	@	成功叼到終點的物品
 			//$	有找到但沒帶走的物品	?	完全沒找到的物品
 
