@@ -3,7 +3,7 @@
 #include <ctime>
 #include "MazeStack.h"
 #include "MazeQueue.h"
-////////////////
+///////////////////
 #include <iostream>
 using namespace std;
 
@@ -87,25 +87,25 @@ static bool solveMaze()//執行結果(三)
 			//呼叫地圖列印的函數
 			return true;
 		}
-		else if(maze[r][c+1] != WALL //&& 還沒走過 -> 走過的要標記)
+		else if(maze[r+1][c] != WALL && )
 		{
-			
-		}
-		else if(maze[r+1][c] != WALL)
-		{
-			
+				r++;
 		}
 		else if(maze[r][c-1] != WALL)
 		{
 			//問題：會不會我從左邊來，右邊發現是死路，卻繞回去，堆疊還在？
 			//是否要同時確認我要去的方向是不是上一步
+				c--;
 		}
 		else if(maze[r-1][c] != WALL)
 		{
-			
+					r--;
 		}
-	}
-	return false; //未找到或體力不足(允許存在的)
+		else if(maze[r][c+1] != WALL //&& 還沒走過 -> 走過的要標記)
+		{
+					c++;
+		}
+		return false; //未找到或體力不足(允許存在的)
 }
 
 static int solveMazeShortestPath() //最短路徑；給queqe用的(BFS)
